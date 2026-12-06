@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">PORT<span>FOLIO.</span></h2>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="intro">HELLO, I'M</p>
+                <h1>Nicello <span>Cham</span></h1>
+                <h2>Computer Science Student</h2>
+                <p>
+                    Exploring technology, creating digital experiences,
+                    and developing solutions through programming.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn">View My Work</a>
+                    <a href="#contact" class="btn btn-outline">Contact Me</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="profile-placeholder">
+                    <span>NC</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+            <p class="section-subtitle">GET TO KNOW ME</p>
+            <h2 class="section-title">About <span>Me</span></h2>
+
+            <div class="about-content">
+                <div>
+                    <h3>Who Am I?</h3>
+                    <p>
+                        I am a first-year Bachelor of Science in Computer
+                        Science student at Northwest Samar State University.
+                        I am passionate about technology, programming,
+                        and discovering how computer systems work.
+                    </p>
+                    <p>
+                        I enjoy developing applications, learning new
+                        programming languages, and exploring creative
+                        digital media such as photography, videography,
+                        and video editing.
+                    </p>
+                    <p>
+                        My goal is to become a professional in the
+                        technology industry and use my knowledge to
+                        create meaningful digital solutions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section">
+            <p class="section-subtitle">WHAT I CAN DO</p>
+            <h2 class="section-title">My <span>Skills</span></h2>
+
+            <div class="card-container">
+                <div class="card">
+                    <h3>💻 Programming</h3>
+                    <p>Java, Python, JavaScript, and C++</p>
+                </div>
+
+                <div class="card">
+                    <h3>🌐 Web Development</h3>
+                    <p>HTML, CSS, JavaScript, and PHP</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎨 Graphic Design</h3>
+                    <p>Canva, Photoshop, and digital design</p>
+                </div>
+
+                <div class="card">
+                    <h3>📷 Digital Media</h3>
+                    <p>Photography, videography, and video editing</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section">
+            <p class="section-subtitle">MY RECENT WORK</p>
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+
+            <div class="card-container">
+                <div class="project-card">
+                    <div class="project-icon">🚨</div>
+                    <h3>Ligtas Kababayan</h3>
+                    <p>
+                        A mobile application designed to help communities
+                        report emergencies, request assistance, and
+                        locate evacuation shelters.
+                    </p>
+                    <span class="tag">React Native</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🌐</div>
+                    <h3>Personal Portfolio</h3>
+                    <p>
+                        A personal website showcasing my background,
+                        technical skills, projects, and creative interests.
+                    </p>
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🔤</div>
+                    <h3>Vowel-Consonant DFA</h3>
+                    <p>
+                        A Python application that checks vowel and
+                        consonant patterns using a Deterministic
+                        Finite Automaton.
+                    </p>
+                    <span class="tag">Python</span>
+                    <span class="tag">Streamlit</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOBBIES -->
+        <section id="hobbies" class="section">
+            <p class="section-subtitle">BEYOND PROGRAMMING</p>
+            <h2 class="section-title">My <span>Interests</span></h2>
+
+            <div class="card-container">
+                <div class="card">
+                    <h3>📸 Photography</h3>
+                    <p>Capturing moments and exploring creative perspectives.</p>
+                </div>
+
+                <div class="card">
+                    <h3>🎬 Videography</h3>
+                    <p>Creating visual stories through videos and filmmaking.</p>
+                </div>
+
+                <div class="card">
+                    <h3>✂️ Video Editing</h3>
+                    <p>Transforming raw footage into engaging content.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section contact">
+            <p class="section-subtitle">LET'S CONNECT</p>
+            <h2 class="section-title">Contact <span>Me</span></h2>
+
+            <p>
+                Have a project or collaboration in mind?
+                Feel free to reach out!
+            </p>
+
+            <a href="mailto:your@email.com" class="btn">
+                Send Me an Email
+            </a>
+
+            <div class="social-links">
+                <a href="https://github.com/" target="_blank">GitHub</a>
+                <a href="https://www.facebook.com/" target="_blank">Facebook</a>
+                <a href="https://www.linkedin.com/" target="_blank">LinkedIn</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Nicello Cham | Personal Portfolio</p>
+        <p>Designed and Developed with ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
