@@ -378,3 +378,49 @@ footer {
         font-size: 32px;
     }
 }
+
+/* =========================
+   BUTTON GLOW EFFECT
+========================= */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+/* Glow when clicked */
+.btn:active {
+    transform: scale(0.94);
+    box-shadow:
+        0 0 10px #2563eb,
+        0 0 25px #3b82f6,
+        0 0 45px #60a5fa;
+}
+
+/* Keyboard focus glow */
+.btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 4px;
+}
+
+/* Animated glow effect */
+@keyframes buttonGlow {
+    0% {
+        box-shadow: 0 0 0px #3b82f6;
+    }
+
+    50% {
+        box-shadow:
+            0 0 15px #3b82f6,
+            0 0 30px #60a5fa;
+    }
+
+    100% {
+        box-shadow: 0 0 0px #3b82f6;
+    }
+}
+
+.btn:active {
+    animation: buttonGlow 0.5s ease;
+}
