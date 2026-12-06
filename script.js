@@ -1,36 +1,53 @@
 
-function toggleMenu() {
-    const navLinks = document.getElementById("navLinks");
-    navLinks.classList.toggle("active");
+function showPage(pageId, clickedButton) {
+    // Hide all screens
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    // Show selected screen
+    const selectedPage = document.getElementById(pageId);
+
+    if (!selectedPage) return;
+
+    selectedPage.classList.add("active");
+
+    // Update navigation buttons
+    const navButtons = document.querySelectorAll(".nav-btn");
+
+    navButtons.forEach(button => {
+        button.classList.remove("active");
+    });
+
+    // Highlight selected navigation button
+    if (clickedButton) {
+        clickedButton.classList.add("active");
+    } else {
+        navButtons.forEach(button => {
+            if (button.textContent.trim().toLowerCase() === pageId) {
+                button.classList.add("active");
+            }
+        });
+    }
+
+    // Update browser history
+    if (location.hash !== "#" + pageId) {
+        history.pushState({ page: pageId }, "", "#" + pageId);
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Close mobile menu after clicking a navigation link 
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("navLinks").classList.remove("active");
-    });
+// Support browser back and forward buttons
+window.addEventListener("popstate", () => {
+    const pageId = location.hash.replace("#", "") || "home";
+    showPage(pageId);
 });
 
-document.querySelectorAll(".btn").forEach(button => {
-    button.addEventListener("click", function(event) {
-
-        const ripple = document.createElement("span");
-
-        const rect = this.getBoundingClientRect();
-
-        const size = Math.max(rect.width, rect.height);
-
-        ripple.style.width = size + "px";
-        ripple.style.height = size + "px";
-        ripple.style.left = (event.clientX - rect.left - size / 2) + "px";
-        ripple.style.top = (event.clientY - rect.top - size / 2) + "px";
-
-        ripple.classList.add("ripple");
-
-        this.appendChild(ripple);
-
-        setTimeout(() => {
-            ripple.remove();
-        }, 600);
-    });
+// Open the correct screen when the website loads
+window.addEventListener("DOMContentLoaded", () => {
+    const pageId = location.hash.replace("#", "") || "home";
+    showPage(pageId);
 });
